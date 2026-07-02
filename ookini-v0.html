@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ookini Café - Especialidad & Métodos de Kioto</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts para una tipografía premium (Sans Serif limpia e Serif elegante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              beige: '#FDFBF7',
+              sand: '#F4EFE6',
+              dark: '#1C1A17',
+              accent: '#8C6239',
+              gold: '#C5A880',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos personalizados para asegurar una experiencia suave y estética japonesa */
+    body {
+      background-color: #FDFBF7;
+      color: #1C1A17;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .text-serif {
+      font-family: 'Cinzel', serif;
+    }
+    /* Sutiles decoraciones Zen */
+    .zen-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, #1C1A17, transparent);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- NOTIFICACIÓN INTERNA (Mensajes de éxito o alerta de negocio) -->
+  <div id="toastNotification" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div id="toastContent" class="bg-brand-dark text-white px-6 py-4 rounded-xl shadow-2xl flex items-center space-x-3 border border-brand-accent/20">
+      <span id="toastIcon" class="text-brand-gold font-bold">●</span>
+      <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <header class="sticky top-0 z-40 bg-brand-beige/90 backdrop-blur-md border-b border-brand-sand">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+      <a href="#inicio" class="flex flex-col">
+        <span class="text-serif text-2xl font-bold tracking-[0.2em] text-brand-dark">OOKINI</span>
+        <span class="text-[9px] uppercase tracking-[0.4em] text-brand-accent -mt-1">Café de Especialidad</span>
+      </a>
+      
+      <!-- Menú Desktop -->
+      <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+        <a href="#inicio" class="text-brand-dark hover:text-brand-accent transition-colors">Inicio</a>
+        <a href="#nosotros" class="text-brand-dark hover:text-brand-accent transition-colors">Sobre Nosotros</a>
+        <a href="#carta" class="text-brand-dark hover:text-brand-accent transition-colors">La Carta</a>
+        <a href="#reservas" class="text-brand-dark hover:text-brand-accent transition-colors">Reservas</a>
+      </nav>
+
+      <!-- Botón Reservar -->
+      <a href="#reservas" class="hidden md:inline-flex px-5 py-2.5 bg-brand-dark text-white hover:bg-brand-accent transition-all text-xs uppercase tracking-widest rounded-sm border border-brand-dark">
+        Reservar Experiencia
+      </a>
+
+      <!-- Menú Móvil Botón -->
+      <button id="mobileMenuBtn" class="md:hidden flex flex-col justify-between h-5 w-6 group focus:outline-none">
+        <span class="h-0.5 w-full bg-brand-dark transition-all duration-300"></span>
+        <span class="h-0.5 w-full bg-brand-dark transition-all duration-300"></span>
+        <span class="h-0.5 w-full bg-brand-dark transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Panel Menú Móvil -->
+    <div id="mobileMenu" class="hidden md:hidden bg-brand-sand border-b border-brand-accent/10 px-6 py-6 transition-all duration-300">
+      <nav class="flex flex-col space-y-4 text-sm uppercase tracking-widest font-medium">
+        <a href="#inicio" class="mobile-link text-brand-dark">Inicio</a>
+        <a href="#nosotros" class="mobile-link text-brand-dark">Sobre Nosotros</a>
+        <a href="#carta" class="mobile-link text-brand-dark">La Carta</a>
+        <a href="#reservas" class="mobile-link text-brand-dark">Reservas</a>
+      </nav>
+      <a href="#reservas" class="mobile-link mt-6 inline-block w-full text-center py-3 bg-brand-dark text-white text-xs uppercase tracking-widest">
+        Reservar Experiencia
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- SECCIÓN INICIO / HERO -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center py-20 px-6 bg-brand-sand/40 overflow-hidden">
+      <!-- Elementos Zen de Fondo -->
+      <div class="absolute inset-0 pointer-events-none opacity-5 flex items-center justify-center">
+        <div class="border border-brand-dark rounded-full w-[500px] h-[500px] animate-pulse"></div>
+      </div>
+      
+      <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+        <span class="text-xs uppercase tracking-[0.5em] text-brand-accent mb-4 block">おおきに • Una taza de gratitud</span>
+        <h1 class="text-serif text-4xl sm:text-6xl md:text-7xl font-light text-brand-dark leading-tight mb-6">
+          La sutil ceremonia <br><span class="font-normal text-brand-accent italic">del café lento</span>
+        </h1>
+        <p class="text-base sm:text-lg text-brand-dark/70 font-light max-w-xl mx-auto leading-relaxed mb-10">
+          Inspirado en el ritmo pausado de Kioto. Un santuario urbano donde cada gota cuenta y cada taza honra el origen.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+          <a href="#reservas" class="px-8 py-4 bg-brand-dark text-white hover:bg-brand-accent transition-all text-xs uppercase tracking-widest rounded-sm">
+            Reservar Preparación Especial
+          </a>
+          <a href="#carta" class="px-8 py-4 bg-transparent text-brand-dark border border-brand-dark/30 hover:border-brand-dark hover:bg-brand-dark/5 transition-all text-xs uppercase tracking-widest rounded-sm">
+            Explorar la Carta
+          </a>
+        </div>
+
+        <div class="zen-line mt-16"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE NOSOTROS -->
+    <section id="nosotros" class="py-24 px-6 bg-brand-beige">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Columna de Arte Visual (Placeholder de estética japonesa) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="aspect-[4/5] bg-brand-sand relative border border-brand-accent/20 rounded-lg overflow-hidden flex flex-col justify-between p-8">
+            <div class="text-serif text-brand-dark/20 text-7xl font-light select-none">京都</div>
+            <div class="space-y-3">
+              <div class="h-0.5 w-12 bg-brand-accent"></div>
+              <p class="text-serif text-lg tracking-wider text-brand-dark">Kyoto Drip Ceremony</p>
+              <p class="text-xs text-brand-accent tracking-widest uppercase">Gota a gota durante 12 horas</p>
+            </div>
+            <!-- Simulación visual de una estación de goteo japonesa minimalista -->
+            <div class="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col items-center space-y-4">
+              <div class="w-6 h-10 border border-brand-accent/40 rounded-full flex justify-center pt-1">
+                <div class="w-1.5 h-1.5 bg-brand-accent rounded-full animate-bounce"></div>
+              </div>
+              <div class="w-0.5 h-16 bg-brand-accent/30"></div>
+              <div class="w-8 h-8 rounded-full border border-brand-accent flex items-center justify-center text-[10px] text-brand-accent font-semibold">Ookini</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna de Texto -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-2">
+            <span class="text-xs uppercase tracking-[0.3em] text-brand-accent">Nuestra Raíz</span>
+            <h2 class="text-serif text-3xl sm:text-4xl font-normal text-brand-dark">¿Por qué Ookini?</h2>
+          </div>
+          
+          <div class="space-y-6 text-brand-dark/80 text-sm sm:text-base font-light leading-relaxed">
+            <p>
+              <strong>"Ookini" (おおきに)</strong> es el corazón de la región de Kansai en Japón, un "gracias" cálido y genuino que resuena con fuerza en las calles tradicionales de Kioto. Fue justamente en esta histórica ciudad donde nació el método de goteo en frío conocido como <em class="text-brand-accent font-medium">Kyoto drip</em>, un proceso de extracción lento y majestuoso que extrae los sabores más puros del grano.
+            </p>
+            <p>
+              En nuestro espacio, decidimos honrar este origen no solo a través del nombre, sino respetando la paciencia del arte del café. Creemos que las cosas verdaderamente excepcionales requieren tiempo. Por eso, limitamos estrictamente la producción diaria de nuestros métodos más complejos, permitiendo que cada taza sea una obra de arte diseñada con un respeto absoluto.
+            </p>
+          </div>
+
+          <!-- Datos Destacados de Reglas de Negocio -->
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6 pt-6 border-t border-brand-sand">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-brand-accent">Cupos Diarios</p>
+              <p class="text-serif text-2xl font-bold text-brand-dark">50 Tazas</p>
+              <p class="text-xs text-brand-dark/50">Preparaciones especiales</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-brand-accent">Cata Semanal</p>
+              <p class="text-serif text-2xl font-bold text-brand-dark">8 Cupos</p>
+              <p class="text-xs text-brand-dark/50">Por sesión única</p>
+            </div>
+            <div class="col-span-2 md:col-span-1">
+              <p class="text-xs uppercase tracking-widest text-brand-accent">Horarios</p>
+              <p class="text-serif text-2xl font-bold text-brand-dark">8:00 - 20:00</p>
+              <p class="text-xs text-brand-dark/50">Todos los días</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN CARTA / MENÚ -->
+    <section id="carta" class="py-24 px-6 bg-brand-sand/20">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center space-y-4 mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-brand-accent">Menú de Especialidad</span>
+          <h2 class="text-serif text-3xl sm:text-4xl font-normal text-brand-dark">La Carta y Métodos</h2>
+          <p class="text-sm text-brand-dark/60 max-w-md mx-auto">Disponemos de dos formatos para disfrutar de nuestra curaduría de granos de origen único.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          
+          <!-- Bloque de Preparaciones Especiales (Con Reserva) -->
+          <div class="bg-brand-beige border border-brand-accent/10 p-8 rounded-xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 bg-brand-accent text-white px-3 py-1 text-[9px] uppercase tracking-widest font-semibold rounded-bl-lg">
+              Requiere Reserva
+            </div>
+            
+            <div>
+              <div class="mb-6">
+                <h3 class="text-serif text-xl font-semibold text-brand-dark">Métodos Especiales</h3>
+                <p class="text-xs text-brand-accent mt-1">Límite de 50 tazas por día • Máx. 2 tazas por persona</p>
+              </div>
+
+              <div class="space-y-6">
+                <!-- V60 -->
+                <div class="flex justify-between items-start pb-4 border-b border-brand-sand">
+                  <div>
+                    <h4 class="font-medium text-brand-dark">Método V60</h4>
+                    <p class="text-xs text-brand-dark/60 mt-1">Extracción limpia y de cuerpo ligero que resalta las notas florales y ácidas.</p>
+                  </div>
+                  <span class="text-serif font-bold text-brand-accent text-lg">$5.00</span>
+                </div>
+
+                <!-- Kyoto drip -->
+                <div class="flex justify-between items-start pb-4 border-b border-brand-sand">
+                  <div>
+                    <h4 class="font-medium text-brand-dark">Kyoto Drip</h4>
+                    <p class="text-xs text-brand-dark/60 mt-1">Extracción fría gota a gota por 12 horas. Licoroso, dulce e intensamente aromático.</p>
+                  </div>
+                  <span class="text-serif font-bold text-brand-accent text-lg">$7.00</span>
+                </div>
+
+                <!-- Siphon -->
+                <div class="flex justify-between items-start pb-4">
+                  <div>
+                    <h4 class="font-medium text-brand-dark">Sifón Japonés</h4>
+                    <p class="text-xs text-brand-dark/60 mt-1">La combinación de vacío e infusión produce una taza de cuerpo medio y temperatura óptima.</p>
+                  </div>
+                  <span class="text-serif font-bold text-brand-accent text-lg">$8.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4">
+              <a href="#reservas" class="block w-full text-center py-3 bg-brand-dark text-white hover:bg-brand-accent transition-colors text-xs uppercase tracking-widest">
+                Reservar Mi Taza
+              </a>
+            </div>
+          </div>
+
+          <!-- Bloque de Prensa Francesa (Walk-in) -->
+          <div class="bg-brand-beige border border-brand-accent/5 p-8 rounded-xl shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="mb-6">
+                <div class="flex justify-between items-center">
+                  <h3 class="text-serif text-xl font-semibold text-brand-dark">Prensa Francesa</h3>
+                  <span class="bg-brand-sand text-brand-dark px-2.5 py-0.5 text-[9px] uppercase tracking-widest font-semibold rounded-md">
+                    Sin Reserva
+                  </span>
+                </div>
+                <p class="text-xs text-brand-dark/50 mt-1">Servicio libre (Walk-in) • Sujeto a horario del local</p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="pb-4 border-b border-brand-sand">
+                  <div class="flex justify-between items-start">
+                    <h4 class="font-medium text-brand-dark">Prensa Francesa Clásica</h4>
+                    <span class="text-serif font-bold text-brand-accent text-lg">$3.00</span>
+                  </div>
+                  <p class="text-xs text-brand-dark/60 mt-2">
+                    Infusión completa perfecta para extraer aceites naturales y cuerpo robusto. Ideal para quienes buscan un café intenso, honesto y directo, listo para acompañar tu jornada.
+                  </p>
+                </div>
+                
+                <div class="space-y-3 bg-brand-sand/50 p-4 rounded-lg border border-brand-accent/5">
+                  <h5 class="text-xs font-semibold text-brand-accent uppercase tracking-wider">Beneficios Walk-In</h5>
+                  <ul class="text-xs text-brand-dark/70 space-y-1.5 list-disc pl-4">
+                    <li>Sin límites de consumo diario por persona.</li>
+                    <li>Disponible en todo momento de 8:00 AM a 8:00 PM.</li>
+                    <li>Ideal para trabajar en nuestro espacio o un consumo casual.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4">
+              <span class="block text-center text-xs text-brand-dark/50 italic py-3">
+                Solo acércate a la barra y disfruta
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN RESERVAS (Con Lógica de Negocio Interactiva) -->
+    <section id="reservas" class="py-24 px-6 bg-brand-beige border-t border-brand-sand">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center space-y-4 mb-16">
+          <span class="text-xs uppercase tracking-[0.3em] text-brand-accent">Planifica tu visita</span>
+          <h2 class="text-serif text-3xl sm:text-4xl font-normal text-brand-dark">Módulo de Reservas</h2>
+          <p class="text-sm text-brand-dark/60 max-w-md mx-auto">Asegura tu taza exclusiva del día o agenda tu participación en nuestra selecta cata semanal.</p>
+        </div>
+
+        <!-- Dashboard Informativo del Estado Actual de Cupos (Lógica JS interactuará aquí) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <div class="bg-brand-sand/40 p-6 rounded-xl border border-brand-accent/10 flex items-center justify-between">
+            <div>
+              <h4 class="text-xs uppercase tracking-wider text-brand-accent font-semibold">Cupo de Preparaciones Especiales (Hoy)</h4>
+              <p class="text-sm text-brand-dark/60 mt-1">Capacidad máxima: 50 tazas diarias.</p>
+            </div>
+            <div class="text-right">
+              <span id="tazasDisponiblesLabel" class="text-serif text-3xl font-bold text-brand-dark">50</span>
+              <span class="text-xs text-brand-dark/60 block">disponibles</span>
+            </div>
+          </div>
+
+          <div class="bg-brand-sand/40 p-6 rounded-xl border border-brand-accent/10 flex items-center justify-between">
+            <div>
+              <h4 class="text-xs uppercase tracking-wider text-brand-accent font-semibold">Cata Semanal (Próxima Sesión)</h4>
+              <p class="text-sm text-brand-dark/60 mt-1">Grupo íntimo, incluye degustaciones guiadas.</p>
+            </div>
+            <div class="text-right">
+              <span id="catasDisponiblesLabel" class="text-serif text-3xl font-bold text-brand-dark">8</span>
+              <span class="text-xs text-brand-dark/60 block">cupos libres</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- FORMULARIO DE RESERVA (Lado Izquierdo) -->
+          <div class="lg:col-span-7 bg-white p-8 rounded-xl border border-brand-accent/5 shadow-sm">
+            <h3 class="text-serif text-xl font-semibold mb-6 text-brand-dark pb-3 border-b border-brand-sand">Datos de Reserva</h3>
+            
+            <form id="reservaForm" class="space-y-6">
+              
+              <!-- Tipo de Experiencia -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Selecciona el Tipo de Experiencia</label>
+                <div class="grid grid-cols-2 gap-4">
+                  <label class="border border-brand-accent/20 rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-brand-sand/30 transition-all text-center peer-checked:border-brand-accent">
+                    <input type="radio" name="tipoExperiencia" value="especial" checked class="sr-only" onchange="toggleFormSection(this.value)">
+                    <span class="text-sm font-semibold text-brand-dark">Taza Especial</span>
+                    <span class="text-[10px] text-brand-dark/60 mt-1">V60 / Kyoto / Siphon</span>
+                  </label>
+                  
+                  <label class="border border-brand-accent/10 rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-brand-sand/30 transition-all text-center">
+                    <input type="radio" name="tipoExperiencia" value="cata" class="sr-only" onchange="toggleFormSection(this.value)">
+                    <span class="text-sm font-semibold text-brand-dark">Cata Semanal</span>
+                    <span class="text-[10px] text-brand-dark/60 mt-1">Sábados - $25 p/p</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Campos de Nombre y Email -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="reservaNombre" class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Nombre Completo</label>
+                  <input type="text" id="reservaNombre" required class="w-full px-4 py-3 bg-brand-beige border border-brand-accent/10 focus:border-brand-accent focus:outline-none rounded-sm text-sm" placeholder="Ej: Kenzo Tanaka">
+                </div>
+                <div>
+                  <label for="reservaEmail" class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Email de Contacto</label>
+                  <input type="email" id="reservaEmail" required class="w-full px-4 py-3 bg-brand-beige border border-brand-accent/10 focus:border-brand-accent focus:outline-none rounded-sm text-sm" placeholder="Ej: tanaka@ookini.com">
+                </div>
+              </div>
+
+              <!-- OPCIONES: TAZAS ESPECIALES -->
+              <div id="seccionTazasEspeciales" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="metodoSeleccionado" class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Método de Preparación</label>
+                    <select id="metodoSeleccionado" class="w-full px-4 py-3 bg-brand-beige border border-brand-accent/10 focus:border-brand-accent focus:outline-none rounded-sm text-sm">
+                      <option value="V60" data-precio="5">Método V60 ($5)</option>
+                      <option value="Kyoto drip" data-precio="7">Kyoto drip ($7)</option>
+                      <option value="Siphon" data-precio="8">Siphon ($8)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cantidadTazas" class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Cantidad de Tazas</label>
+                    <select id="cantidadTazas" class="w-full px-4 py-3 bg-brand-beige border border-brand-accent/10 focus:border-brand-accent focus:outline-none rounded-sm text-sm">
+                      <option value="1">1 Taza</option>
+                      <option value="2">2 Tazas (Máximo por persona)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OPCIONES: CATA SEMANAL -->
+              <div id="seccionCataSemanal" class="hidden space-y-6">
+                <div>
+                  <label for="cantidadCuposCata" class="block text-xs uppercase tracking-wider text-brand-dark font-semibold mb-2">Cantidad de Cupos</label>
+                  <select id="cantidadCuposCata" class="w-full px-4 py-3 bg-brand-beige border border-brand-accent/10 focus:border-brand-accent focus:outline-none rounded-sm text-sm">
+                    <option value="1">1 Persona ($25)</option>
+                    <option value="2">2 Personas ($50)</option>
+                    <option value="3">3 Personas ($75)</option>
+                    <option value="4">4 Personas ($100)</option>
+                    <option value="5">5 Personas ($125)</option>
+                    <option value="6">6 Personas ($150)</option>
+                    <option value="7">7 Personas ($175)</option>
+                    <option value="8">8 Personas ($200)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Botón Reservar -->
+              <button type="submit" class="w-full py-4 bg-brand-dark text-white hover:bg-brand-accent transition-all text-xs uppercase tracking-widest font-semibold rounded-sm">
+                Confirmar Reserva de Experiencia
+              </button>
+            </form>
+          </div>
+
+          <!-- HISTORIAL / RESUMEN DE RESERVAS DEL USUARIO (Lado Derecho) -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div class="bg-brand-sand/30 p-8 rounded-xl border border-brand-accent/10 flex-grow">
+              <h3 class="text-serif text-lg font-semibold text-brand-dark mb-4 pb-2 border-b border-brand-sand flex items-center justify-between">
+                <span>Tus Reservas Activas</span>
+                <span id="contadorReservasBadge" class="bg-brand-accent text-white text-[10px] px-2 py-0.5 rounded-full font-sans">0</span>
+              </h3>
+
+              <!-- Lista de Reservas Vacía / Llena -->
+              <div id="contenedorListaReservas" class="space-y-4">
+                <div id="reservasVacio" class="text-center py-12 text-brand-dark/50 space-y-2">
+                  <p class="text-sm font-light">No has registrado reservas aún.</p>
+                  <p class="text-[10px] uppercase tracking-wider text-brand-accent">Tus reservas se verán reflejadas aquí en tiempo real.</p>
+                </div>
+                <div id="reservasLista" class="hidden space-y-3">
+                  <!-- Aquí se inyectan dinámicamente -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Caja Informativa de Normativas Internas -->
+            <div class="bg-brand-dark text-white p-6 rounded-xl space-y-4">
+              <h4 class="text-serif text-sm tracking-widest text-brand-gold uppercase">Políticas de Ookini</h4>
+              <ul class="text-xs text-brand-beige/80 space-y-2.5 leading-relaxed">
+                <li class="flex items-start">
+                  <span class="text-brand-gold mr-2">•</span>
+                  <span>Debido a la extrema precisión de los métodos lentos, agradecemos puntualidad de +/- 15 minutos en tu visita.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-brand-gold mr-2">•</span>
+                  <span>La cata semanal se realiza los días sábados en nuestro salón posterior. El costo se abonará directamente en caja.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-brand-gold mr-2">•</span>
+                  <span>Las reservas son personales e intransferibles.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-brand-dark text-brand-beige py-16 px-6 border-t border-brand-accent/15">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+      
+      <!-- Columna 1: Branding -->
+      <div class="md:col-span-4 space-y-4">
+        <span class="text-serif text-2xl font-bold tracking-[0.2em] text-white">OOKINI</span>
+        <p class="text-xs text-brand-beige/60 max-w-sm leading-relaxed font-light">
+          Un homenaje al tiempo y al respeto por el cultivo. Disfruta de la mística del Kyoto Drip y los mejores métodos de filtración lenta del mundo.
+        </p>
+      </div>
+
+      <!-- Columna 2: Horarios e Info -->
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="text-serif text-sm uppercase tracking-widest text-brand-gold">Nuestra Estación</h4>
+        <div class="text-xs text-brand-beige/75 space-y-1.5 font-light">
+          <p>📍 Calle de la Serenidad 108, Barrio Histórico</p>
+          <p>⏰ Todos los días: 8:00 AM - 8:00 PM</p>
+          <p>📞 +1 (555) 019-OOKINI</p>
+        </div>
+      </div>
+
+      <!-- Columna 3: Redes Sociales (SI) -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="text-serif text-sm uppercase tracking-widest text-brand-gold">Conecta con Nosotros</h4>
+        <p class="text-xs text-brand-beige/60 font-light">Sigue de cerca nuestros procesos de tueste y anuncios semanales en redes sociales.</p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-xs uppercase tracking-widest text-white hover:text-brand-gold transition-colors font-semibold">Instagram</a>
+          <span class="text-brand-accent/40">/</span>
+          <a href="#" class="text-xs uppercase tracking-widest text-white hover:text-brand-gold transition-colors font-semibold">TikTok</a>
+          <span class="text-brand-accent/40">/</span>
+          <a href="#" class="text-xs uppercase tracking-widest text-white hover:text-brand-gold transition-colors font-semibold">Facebook</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Firma de Crédito -->
+    <div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-brand-beige/5 flex flex-col sm:flex-row justify-between items-center text-[10px] text-brand-beige/40 uppercase tracking-widest space-y-4 sm:space-y-0">
+      <p>© 2026 Ookini Café Especial. Todos los derechos reservados.</p>
+      <p>Diseño Inspirado en Kioto • Elaborado con Gratitud</p>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE NEGOCIO INTERACTIVA EN JAVASCRIPT -->
+  <script>
+    // --- ESTADO INICIAL DE LA APLICACIÓN (En Memoria para simular las Reglas de Negocio) ---
+    const CONFIG = {
+      MAX_TAZAS_DIARIAS: 50,
+      MAX_CUPOS_CATA: 8,
+      MAX_TAZAS_POR_PERSONA: 2
+    };
+
+    let estado = {
+      tazasDisponibles: 50,
+      cuposCataDisponibles: 8,
+      reservas: []
+    };
+
+    // --- MANEJO DE COMPONENTES DEL DOM ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    const form = document.getElementById('reservaForm');
+    const tipoEspecialRad = document.querySelector('input[name="tipoExperiencia"][value="especial"]');
+    const tipoCataRad = document.querySelector('input[name="tipoExperiencia"][value="cata"]');
+    
+    const seccionTazasEspeciales = document.getElementById('seccionTazasEspeciales');
+    const seccionCataSemanal = document.getElementById('seccionCataSemanal');
+
+    const tazasDisponiblesLabel = document.getElementById('tazasDisponiblesLabel');
+    const catasDisponiblesLabel = document.getElementById('catasDisponiblesLabel');
+    const contadorReservasBadge = document.getElementById('contadorReservasBadge');
+
+    const contenedorListaReservas = document.getElementById('contenedorListaReservas');
+    const reservasVacio = document.getElementById('reservasVacio');
+    const reservasLista = document.getElementById('reservasLista');
+
+    const toastNotification = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // --- MENÚ MÓVIL SCRIPT ---
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // --- ALTERNAR FORMULARIO SEGÚN TIPO DE EXPERIENCIA ---
+    function toggleFormSection(tipo) {
+      if (tipo === 'especial') {
+        seccionTazasEspeciales.classList.remove('hidden');
+        seccionCataSemanal.classList.add('hidden');
+      } else {
+        seccionTazasEspeciales.classList.add('hidden');
+        seccionCataSemanal.classList.remove('remove', 'hidden');
+      }
+      
+      // Estilizar visualmente los contenedores de los radio buttons
+      document.querySelectorAll('input[name="tipoExperiencia"]').forEach(radio => {
+        const parentLabel = radio.closest('label');
+        if (radio.checked) {
+          parentLabel.classList.add('border-brand-accent', 'bg-brand-sand/40');
+          parentLabel.classList.remove('border-brand-accent/10');
+        } else {
+          parentLabel.classList.remove('border-brand-accent', 'bg-brand-sand/40');
+          parentLabel.classList.add('border-brand-accent/10');
+        }
+      });
+    }
+
+    // Inicializar los estilos de los radios
+    toggleFormSection('especial');
+
+    // --- MOSTRAR TOAST / MENSAJES PERSONALIZADOS ---
+    function mostrarNotificacion(mensaje, tipo = 'success') {
+      toastMessage.textContent = mensaje;
+      
+      // Mostrar y remover animación de entrada
+      toastNotification.classList.remove('translate-x-full');
+      toastNotification.classList.add('translate-x-0');
+
+      setTimeout(() => {
+        toastNotification.classList.remove('translate-x-0');
+        toastNotification.classList.add('translate-x-full');
+      }, 4000);
+    }
+
+    // --- RENDERIZAR INTERFAZ ---
+    function actualizarUI() {
+      // Actualizar contadores de estado global
+      tazasDisponiblesLabel.textContent = estado.tazasDisponibles;
+      catasDisponiblesLabel.textContent = estado.cuposCataDisponibles;
+      contadorReservasBadge.textContent = estado.reservas.length;
+
+      // Renderizar listado de reservas activas
+      if (estado.reservas.length === 0) {
+        reservasVacio.classList.remove('hidden');
+        reservasLista.classList.add('hidden');
+      } else {
+        reservasVacio.classList.add('hidden');
+        reservasLista.classList.remove('hidden');
+        reservasLista.innerHTML = '';
+
+        estado.reservas.forEach((res, index) => {
+          const item = document.createElement('div');
+          item.className = 'p-4 bg-white border border-brand-accent/10 rounded-lg flex justify-between items-center text-xs shadow-sm transition-all hover:border-brand-accent';
+          
+          let detalleHTML = '';
+          if (res.tipo === 'especial') {
+            detalleHTML = `
+              <div>
+                <span class="bg-brand-sand text-brand-accent px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-semibold">Taza Especial</span>
+                <p class="font-bold text-brand-dark mt-1">${res.nombre}</p>
+                <p class="text-brand-dark/70 mt-0.5">${res.detalle} (${res.cantidad} tazas)</p>
+                <p class="text-[10px] text-brand-accent font-medium mt-1">Total estimado: $${res.total}.00</p>
+              </div>
+            `;
+          } else {
+            detalleHTML = `
+              <div>
+                <span class="bg-brand-dark text-white px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-semibold">Cata Semanal</span>
+                <p class="font-bold text-brand-dark mt-1">${res.nombre}</p>
+                <p class="text-brand-dark/70 mt-0.5">${res.cantidad} cupos reservados</p>
+                <p class="text-[10px] text-brand-accent font-medium mt-1">Total estimado: $${res.total}.00</p>
+              </div>
+            `;
+          }
+
+          item.innerHTML = `
+            ${detalleHTML}
+            <button onclick="eliminarReserva(${index})" class="text-brand-accent hover:text-red-500 font-bold transition-colors uppercase tracking-widest text-[10px] border border-brand-accent/20 hover:border-red-500 px-2.5 py-1 rounded">
+              Cancelar
+            </button>
+          `;
+          reservasLista.appendChild(item);
+        });
+      }
+    }
+
+    // --- ACCIÓN: REGISTRAR RESERVA ---
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Recolección de inputs comunes
+      const nombre = document.getElementById('reservaNombre').value.trim();
+      const email = document.getElementById('reservaEmail').value.trim();
+      const tipo = document.querySelector('input[name="tipoExperiencia"]:checked').value;
+
+      if (tipo === 'especial') {
+        const metodoSelect = document.getElementById('metodoSeleccionado');
+        const metodo = metodoSelect.value;
+        const precioUnitario = parseFloat(metodoSelect.options[metodoSelect.selectedIndex].getAttribute('data-precio'));
+        const cantidad = parseInt(document.getElementById('cantidadTazas').value);
+
+        // REGLA DE NEGOCIO 1: No exceder la cuota global diaria de 50 tazas
+        if (estado.tazasDisponibles < cantidad) {
+          mostrarNotificacion(`Solo quedan ${estado.tazasDisponibles} tazas disponibles del método especial para el día de hoy.`);
+          return;
+        }
+
+        // REGLA DE NEGOCIO 2: Máximo 2 tazas de preparación especial por persona
+        // Buscaremos si el usuario ya tiene reservas bajo este mismo correo
+        const reservasPreviasEspeciales = estado.reservas.filter(res => res.email.toLowerCase() === email.toLowerCase() && res.tipo === 'especial');
+        const tazasYaReservadas = reservasPreviasEspeciales.reduce((sum, res) => sum + res.cantidad, 0);
+
+        if (tazasYaReservadas + cantidad > CONFIG.MAX_TAZAS_POR_PERSONA) {
+          mostrarNotificacion(`Límite excedido. Las reglas de negocio de Ookini permiten un máximo de ${CONFIG.MAX_TAZAS_POR_PERSONA} tazas de especialidad por persona al día. (Ya tienes ${tazasYaReservadas} tazas apartadas).`);
+          return;
+        }
+
+        // Crear la reserva e integrarla
+        const total = precioUnitario * cantidad;
+        estado.reservas.push({
+          tipo: 'especial',
+          nombre,
+          email,
+          detalle: `Método ${metodo}`,
+          cantidad,
+          total
+        });
+
+        // Actualizar stock de tazas
+        estado.tazasDisponibles -= cantidad;
+        mostrarNotificacion(`¡Perfecto ${nombre}! Se han apartado ${cantidad} tazas de ${metodo} con éxito.`);
+
+      } else {
+        // Lógica de Cata Semanal
+        const cantidad = parseInt(document.getElementById('cantidadCuposCata').value);
+
+        // REGLA DE NEGOCIO 3: Máximo de 8 cupos por cata semanal
+        if (estado.cuposCataDisponibles < cantidad) {
+          mostrarNotificacion(`Solo quedan ${estado.cuposCataDisponibles} cupos libres para la Cata de esta semana.`);
+          return;
+        }
+
+        const total = 25 * cantidad; // $25 por persona
+        estado.reservas.push({
+          tipo: 'cata',
+          nombre,
+          email,
+          cantidad,
+          total
+        });
+
+        // Actualizar stock de catas
+        estado.cuposCataDisponibles -= cantidad;
+        mostrarNotificacion(`¡Cupos asegurados, ${nombre}! Te esperamos el sábado para la Cata Semanal.`);
+      }
+
+      // Limpiar Formulario e Iterar Interfaz
+      form.reset();
+      toggleFormSection(tipo); // Reajustar vista del form
+      actualizarUI();
+    });
+
+    // --- ACCIÓN: ELIMINAR RESERVA ---
+    window.eliminarReserva = function(index) {
+      const resEliminada = estado.reservas[index];
+      
+      // Devolver los cupos/tazas al stock global según corresponda
+      if (resEliminada.tipo === 'especial') {
+        estado.tazasDisponibles += resEliminada.cantidad;
+      } else {
+        estado.cuposCataDisponibles += resEliminada.cantidad;
+      }
+
+      // Eliminar del array principal
+      estado.reservas.splice(index, 1);
+      
+      mostrarNotificacion("La reserva ha sido cancelada y los cupos han sido liberados.");
+      actualizarUI();
+    }
+
+    // Inicializar UI por primera vez
+    actualizarUI();
+  </script>
+</body>
+</html>

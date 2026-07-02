@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ookini</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Ookini</h1>
+    <h2>Cafe de espacialidad</h2>
+    <nav>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#metodos">Métodos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#reserva">Reserva</a>
+    </nav>
+</header>
+
+<main>
+ <section id="nosotros">   
+    <h2>Un café de especialidad inspirado en la paciencia y la precisión</h2> 
+    <p>En Ookini creemos que cada taza cuenta una historia. 
+    Nuestro nombre proviene de una expresión tradicional
+    de gratitud utilizada en la región japonesa de Kansai,
+    hogar de la ciudad de Kioto, donde nació el reconocido 
+    método de preparación Kyoto Drip. Inspirados por esta 
+    tradición, ofrecemos una experiencia centrada en la calidad, 
+    el tiempo y el respeto por el café de especialidad.
+    Nuestro objetivo es acercar a cada visitante 
+    a los diferentes perfiles de sabor que pueden 
+    obtenerse a través de métodos de extracción cuidadosamente 
+    seleccionados. Ya sea que busques una experiencia única 
+    mediante una preparación especial o simplemente disfrutar
+    de una buena taza de café durante tu visita, en Ookini 
+    encontrarás una opción para ti.</p>        
+ </section>
+ <section id="metodos">
+
+    <h2>Metodos de preparacion</h2>
+    <h3 class="metodo-titulo">V60</h3>
+    <p>El método V60 utiliza un filtro de papel en forma de cono que permite un control preciso 
+        del flujo de agua. Esto produce una taza limpia, equilibrada y con gran claridad de sabores, 
+        resaltando las características únicas de cada origen de café.<span class="precio">$5</span></p>
+    <h3 class="metodo-titulo">Kyoto Drip</h3>
+    <p>Inspirado en la tradición japonesa, el Kyoto Drip es un método de extracción lenta en frío. 
+        El agua cae gota a gota durante varias horas, generando una bebida suave, dulce y compleja, 
+        con baja acidez y una textura sedosa.<span class="precio">$7</span></p>
+    <h3 class="metodo-titulo">Siphon</h3>
+    <p>También conocido como cafetera de vacío, el Siphon combina ciencia y arte en un proceso visualmente fascinante. 
+        Utiliza presión de vapor y vacío para extraer sabores intensos y aromáticos, ofreciendo 
+        una experiencia única tanto en sabor como en preparación.<span class="precio">$8</span></p>
+    <h3 class="metodo-titulo">Prensa Francesa</h3>
+    <p>Disponible sin reserva durante todo el horario de atención. Este método destaca por su cuerpo y riqueza 
+        de sabor, permitiendo que los aceites naturales del café permanezcan en la bebida para una experiencia más 
+        intensa.<span class="precio">$3</span></p>
+ </section>
+<section id="reserva">
+    <p>Tazas disponibles hoy: <span id="contador-tazas">50</span></p>
+    <button id="boton-reservar">Reservar</button>
+</section>
+
+</main>
+
+<footer id="contacto">
+    <img scr="ookini-barra.png" alt="Barra de Ookini, café de especialidad" width="250">
+    <p>Abierto todos los días, de 8 a. m. a 8 p. m.</p>
+</footer>
+
+ <script>
+    function calcularPrecio(precioUnitario, cantidad) {
+  const total = precioUnitario * cantidad;
+  return total;
+}
+
+function puedeReservar(tazasDisponibles) {
+  return tazasDisponibles > 0;
+}
+
+
+const botonReservar = document.querySelector("#boton-reservar");
+const contadorTazas = document.querySelector("#contador-tazas");
+
+botonReservar.addEventListener("click", function() {
+  const tazasActuales = Number(contadorTazas.textContent);
+
+  if (puedeReservar(tazasActuales)) {
+    contadorTazas.textContent = tazasActuales - 1;
+    console.log("Reserva registrada")
+  } else {
+    botonReservar.textContent = "Sin cupos";
+    botonReservar.disabled = true;
+    console.log("No hay cupos")
+  }
+});
+
+
+ </script>
+
+</body>
+
+</html>
