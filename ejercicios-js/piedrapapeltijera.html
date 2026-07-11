@@ -9,34 +9,30 @@
                 return Math.floor(Math.random() * (max - min + 1) + min)
             }
 
+            function eleccion(jugada) {
+                let resultado = ""
+                if (jugada == 1) {
+                    resultado ="Piedra 🥌"
+                } else if (jugada == 2) {
+                    resultado = "Papel 📰"
+                } else if (jugada == 3) {
+                    resultado = "Tijera ✂"
+                } else {
+                    resultado = "Elige 1 , 2 o 3"
+                }
+                return resultado
+            }
+
             //1 es piedra, 2 papel y 3 tijeras
 
             let jugador = 0
             let pc = aleatorio(1 , 3)
-
-            // alert("Elegiste" + jugador)
-
             jugador = prompt("Elige 1 para piedra, 2 para papel, 3 para tijera")
 
-            if (jugador == 1) {
-                alert("Elegiste 🥌")
-            } else if (jugador == 2) {
-                alert("Elegiste 📰")
-            } else if (jugador == 3) {
-                alert("Elegiste ✂")
-            } else {
-                alert("Elige 1 , 2 o 3")
-            }
+            // alert("Tú - pc eligen" + eleccion)
 
-            // alert("PC eligió" + pc)
-
-            if (pc == 1) {
-                alert("PC eligió 🥌")
-            } else if (pc == 2) {
-                alert("PC eligió 📰")
-            } else if (pc == 3) {
-                alert("PC eligió ✂")
-            }
+            alert("PC elige" + eleccion(pc))
+            alert("Tú eliges" + eleccion(jugador))
 
             //COMBATE
 
